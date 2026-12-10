@@ -92,7 +92,7 @@ function ensurePreInsertionValidity(
 	const parentDocument = parent as Document;
 
 	// 6. If node is a Text node, then throw a "HierarchyRequestError" DOMException.
-	if (isNodeOfType(node, NodeType.TEXT_NODE)) {
+	if (isTextNode(node)) {
 		throwHierarchyRequestError('can not insert a Text node under a Document');
 	}
 
@@ -117,9 +117,7 @@ function ensurePreInsertionValidity(
 		if (fragment.firstElementChild !== fragment.lastElementChild) {
 			throwHierarchyRequestError('can not insert more than one element under a Document');
 		}
-		if (
-			Array.from(fragment.childNodes).some((child) => isNodeOfType(child, NodeType.TEXT_NODE))
-		) {
+		if (Array.from(fragment.childNodes).some((child) => isTextNode(child))) {
 			throwHierarchyRequestError('can not insert a Text node under a Document');
 		}
 
